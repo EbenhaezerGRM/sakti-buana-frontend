@@ -1,4 +1,4 @@
-import FadeIn from '@/components/FadeIn'; // <-- Impor komponen animasi
+import FadeIn from '@/components/FadeIn';
 
 async function getLayanans() {
   const apiUrl = process.env.STRAPI_API_URL;
@@ -22,7 +22,6 @@ async function getLayanans() {
   }
 }
 
-// Ikon sederhana sebagai placeholder
 const ServiceIcon = () => (
   <div className="bg-orange-primary/10 p-3 rounded-full mb-4 inline-block">
     <svg className="w-8 h-8 text-orange-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
@@ -37,19 +36,17 @@ export default async function LayananPage() {
       <FadeIn>
         <div className="text-center mb-16">
           <h1 className="text-4xl md:text-5xl font-bold text-dark-blue mb-3">Layanan Profesional Kami</h1>
-          <p className="text-lg text-gray-700 max-w-2xl mx-auto">Komitmen kami untuk memberikan keunggulan dan solusi terbaik di setiap aspek.</p>
+          <p className="text-lg text-gray-700 max-w-2xl mx-auto">Layanan andal yang dirancang untuk melindungi, mendukung, dan memperkuat bisnis Anda.</p>
         </div>
 
       
       {services.length > 0 ? (
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {services.map((service) => {
-            // Logika cerdas untuk menangani struktur data flat/standar
             const attrs = service.attributes || service;
             return (
               <div key={service.id} className="bg-white p-8 rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 border-t-4 border-orange-primary">
                 <ServiceIcon />
-                {/* Menggunakan nama field dari JSON Anda: 'namaLayanan' dan 'deskripsiSingkat' */}
                 <h3 className="text-2xl font-bold text-base-black mb-4">{attrs.namaLayanan || 'Judul Layanan'}</h3>
                 <p className="text-gray-600 leading-relaxed">{attrs.deskripsiSingkat || 'Deskripsi layanan tidak tersedia.'}</p>
               </div>
@@ -62,7 +59,7 @@ export default async function LayananPage() {
                 Tidak ada layanan yang dapat ditampilkan.
               </p>
               <p className="text-md text-gray-400 mt-2">
-                Pastikan layanan di CMS sudah memiliki gambar dan terpublikasi.
+                Pastikan layanan di CMS sudah terpublikasi.
               </p>
             </div>
           )}

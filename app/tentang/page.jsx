@@ -1,8 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import FadeIn from '@/components/FadeIn'; // <-- Impor komponen animasi
+import FadeIn from '@/components/FadeIn';
 
-// Komponen untuk tanda centang
 const CheckIcon = () => (
     <svg className="w-6 h-6 text-orange-primary mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path></svg>
 );
@@ -11,22 +10,20 @@ export default function TentangPage() {
   return (
     <div className="bg-white">
       <FadeIn>
-        {/* === BAGIAN HEADER === */}
         <section className="bg-slate-50 py-20">
           <div className="container mx-auto text-center px-6">
             <h1 className="text-4xl md:text-5xl font-bold text-dark-blue mb-3">Tentang Sakti Buana Perkasa</h1>
             <p className="text-lg text-gray-700 max-w-3xl mx-auto">
-              Pelopor dalam penyediaan solusi industri yang inovatif, andal, dan berkualitas tinggi sejak tahun 2005.
+              General Kontraktor, Supplier Mekanikal & Elektrikal, Fire Protection Engineering, Spare Parts, Refilling APAR, Generator Set, Hydrant.
             </p>
           </div>
         </section>
 
-        {/* === BAGIAN VISI & MISI === */}
         <section className="container mx-auto py-20 px-6">
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div className="relative w-full h-80 rounded-xl overflow-hidden shadow-2xl">
               {/* <Image 
-                src="https://images.unsplash.com/photo-1521791136064-7986c2920216?q=80&w=2070&auto=format&fit=crop" 
+                src="/path/to/your/image.jpg" 
                 alt="Tim Sakti Buana Perkasa"
                 layout="fill"
                 objectFit="cover"
@@ -37,14 +34,16 @@ export default function TentangPage() {
               <div className="space-y-6">
                 <div>
                   <h3 className="text-xl font-bold text-base-black mb-2">Visi</h3>
-                  <p className="text-gray-600 leading-relaxed">Menjadi perusahaan penyedia solusi industri terdepan di Indonesia yang dikenal karena kualitas, inovasi, dan integritas.</p>
+                  <p className="text-gray-600 leading-relaxed">Menjadi perusahaan penyedia solusi fire & safety, keamanan, dan teknologi yang terpercaya, berwibawa, dan unggul, serta berkomitmen melindungi manusia, aset, dan lingkungan dengan standar nasional maupun internasional.</p>
                 </div>
                 <div>
                   <h3 className="text-xl font-bold text-base-black mb-2">Misi</h3>
                   <ul className="space-y-3 text-gray-600">
-                    <li className="flex items-start"><CheckIcon />Menyediakan produk dengan standar kualitas tertinggi.</li>
-                    <li className="flex items-start"><CheckIcon />Memberikan layanan purna jual yang responsif dan solutif.</li>
-                    <li className="flex items-start"><CheckIcon />Membangun kemitraan jangka panjang yang saling menguntungkan.</li>
+                    <li className="flex items-start"><CheckIcon />Menyediakan produk dan layanan fire & safety yang berkualitas tinggi sesuai standar K3, nasional, dan internasional.</li>
+                    <li className="flex items-start"><CheckIcon />Mendukung kelancaran operasional perusahaan melalui solusi electrical, mechanical, dan IT infrastructure yang handal.</li>
+                    <li className="flex items-start"><CheckIcon />Mengutamakan keselamatan, keamanan, dan keandalan dalam setiap pekerjaan untuk membangun kepercayaan pelanggan.</li>
+                    <li className="flex items-start"><CheckIcon />Mendorong inovasi dan pemanfaatan teknologi demi menghadirkan sistem yang efisien, modern, dan berkelanjutan.</li>
+                    <li className="flex items-start"><CheckIcon />Menumbuhkan budaya kerja yang profesional, disiplin, dan berintegritas dalam seluruh lini perusahaan.</li>
                   </ul>
                 </div>
               </div>
@@ -52,7 +51,6 @@ export default function TentangPage() {
           </div>
         </section>
 
-        {/* === BAGIAN CALL TO ACTION === */}
         <section className="bg-slate-50">
             <div className="container mx-auto py-20 px-6 text-center">
                 <h2 className="text-3xl font-bold text-dark-blue mb-4">Siap Memulai Proyek Anda?</h2>

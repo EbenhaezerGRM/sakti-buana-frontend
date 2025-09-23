@@ -1,12 +1,11 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import FadeIn from '@/components/FadeIn'; // <-- Impor komponen animasi
+import FadeIn from '@/components/FadeIn'; 
 
 async function getArticles() {
   const apiUrl = process.env.STRAPI_API_URL;
   const apiToken = process.env.STRAPI_API_TOKEN;
   if (!apiUrl || !apiToken) { return []; }
-  // Endpoint untuk artikel adalah /api/artikels (plural otomatis dari Strapi)
   const fetchUrl = `${apiUrl}/api/artikels?populate=gambarUtama&sort=publishedAt:desc`;
   
   try {
@@ -64,7 +63,7 @@ export default async function BlogPage() {
             Tidak ada blog yang dapat ditampilkan.
           </p>
           <p className="text-md text-gray-400 mt-2">
-            Pastikan blog di CMS sudah memiliki gambar dan terpublikasi.
+            Pastikan blog di CMS sudah terpublikasi.
           </p>
           </div>
       )}

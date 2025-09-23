@@ -1,12 +1,11 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import FadeIn from '@/components/FadeIn'; // <-- Impor komponen animasi
+import FadeIn from '@/components/FadeIn';
 
 async function getPortfolioBySlug(slug) {
     const apiUrl = process.env.STRAPI_API_URL;
     const apiToken = process.env.STRAPI_API_TOKEN;
-    // populate=gambarProjek akan mengambil semua gambar yang terhubung
     const fetchUrl = `${apiUrl}/api/portofolios?filters[slug][$eq]=${slug}&populate=gambarProjek`;
     try {
         const res = await fetch(fetchUrl, { cache: 'no-store', headers: { 'Authorization': `Bearer ${apiToken}` } });
@@ -32,11 +31,8 @@ export default async function PortfolioDetailPage({ params }) {
 
   const attrs = portfolio.attributes || portfolio;
   const { namaProjek, klien, deskripsiProjek } = attrs;
-
-  // Mengambil array gambar dari data
   const images = attrs.gambarProjek || [];
 
-  // Fungsi untuk merender deskripsi dari format Rich Text
   const renderDeskripsi = (desc) => {
     if (!desc || !Array.isArray(desc)) return <p className="text-gray-700">Deskripsi proyek tidak tersedia.</p>;
     return desc.map((block, index) => (
@@ -50,7 +46,7 @@ export default async function PortfolioDetailPage({ params }) {
     <div className="bg-white py-20 px-6">
       <FadeIn>
         <div className="container mx-auto max-w-5xl">
-          {/* Navigasi Breadcrumbs */}
+
           <div className="mb-8 text-md text-gray-600">
             <Link href="/" className="hover:text-orange-primary">Beranda</Link>
             <span className="mx-2">/</span>
@@ -59,13 +55,11 @@ export default async function PortfolioDetailPage({ params }) {
             <span className="font-semibold text-base-black">{namaProjek}</span>
           </div>
           
-          {/* Header Proyek */}
           <div className="text-center mb-12">
               <p className="text-orange-primary font-semibold">Klien: {klien || 'Tidak disebutkan'}</p>
               <h1 className="text-4xl md:text-5xl font-bold text-dark-blue mt-2">{namaProjek}</h1>
           </div>
 
-          {/* === GALERI GAMBAR PROYEK === */}
           {images.length > 0 ? (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-12">
                   {images.map(img => (
@@ -85,7 +79,6 @@ export default async function PortfolioDetailPage({ params }) {
               </div>
           )}
 
-          {/* Deskripsi Proyek */}
           <div className="prose max-w-none lg:prose-lg mx-auto">
               <h2 className="text-3xl font-bold text-base-black mb-4">Deskripsi Proyek</h2>
               {renderDeskripsi(deskripsiProjek)}

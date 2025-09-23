@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import FadeIn from '@/components/FadeIn'; // <-- Impor komponen animasi
+import FadeIn from '@/components/FadeIn'; 
 
 async function getProductBySlug(slug) {
     const apiUrl = process.env.STRAPI_API_URL;
@@ -19,7 +19,6 @@ async function getProductBySlug(slug) {
     }
 }
 
-// Menggunakan destructuring { params } secara langsung
 export async function generateMetadata({ params }) {
   const product = await getProductBySlug(params.slug);
 
@@ -36,8 +35,6 @@ export async function generateMetadata({ params }) {
   };
 }
 
-
-// Menggunakan destructuring { params } secara langsung
 export default async function ProductDetailPage({ params }) {
   const product = await getProductBySlug(params.slug);
 

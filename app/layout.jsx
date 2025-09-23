@@ -3,7 +3,6 @@ import './globals.css';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 
-// Konfigurasi font Poppins untuk tampilan profesional
 const poppins = Poppins({
   subsets: ['latin'],
   weight: ['400', '600', '700']
@@ -11,24 +10,69 @@ const poppins = Poppins({
 
 export const metadata = {
   title: {
-    default: 'PT Sakti Buana Perkasa',
+    default: 'PT Sakti Buana Perkasa | Fire & Safety, Security, Electrical, IT Solutions',
     template: '%s | PT Sakti Buana Perkasa',
   },
-  description: 'Solusi terdepan untuk kebutuhan industri Anda dengan produk dan layanan berkualitas tinggi.',
+  description: 'PT Sakti Buana Perkasa adalah penyedia solusi fire & safety, keamanan, electrical, dan IT networking terpercaya dengan standar nasional & internasional.',
+  keywords: [
+    'fire safety',
+    'fire protection',
+    'APAR',
+    'hydrant',
+    'genset',
+    'trafo',
+    'AC',
+    'networking',
+    'CCTV',
+    'peralatan keselamatan kerja',
+    'PT Sakti Buana Perkasa',
+    'general kontraktor',
+    'supplier mekanikal elektrikal',
+    'fire protection engineering',
+    'spare parts',
+    'refilling APAR',
+    'solusi keamanan',
+    'solusi electrical',
+    'solusi IT',
+    'integrated solutions',
+    'safety equipment',
+    'industrial safety',
+    'business safety solutions',
+    'murah berkualitas',
+    'fire & safety solutions murah',
+    'security systems',
+    'electrical solutions',
+    'IT networking solutions',
+    'professional services',
+    'terpercaya',
+    'Indonesia',
+    'Jakarta'
+  ],
   openGraph: {
-      title: 'PT Sakti Buana Perkasa',
-      description: 'Solusi terdepan untuk kebutuhan industri Anda.',
-      url: 'https://www.namadomainanda.com', // Ganti dengan domain Anda nanti
-      siteName: 'PT Sakti Buana Perkasa',
-      images: [
-        {
-          url: 'https://www.namadomainanda.com/og-image.png', // Buat gambar ini nanti
-          width: 1200,
-          height: 630,
-        },
-      ],
-      locale: 'id_ID',
-      type: 'website',
+    title: 'PT Sakti Buana Perkasa | Solusi Fire & Safety, Security, Electrical, IT',
+    description: 'Solusi terpadu untuk keselamatan, keamanan, dan kelancaran operasional perusahaan Anda.',
+    url: 'https://www.saktibuanaperkasa.com',
+    siteName: 'PT Sakti Buana Perkasa',
+    images: [
+      {
+        url: 'https://www.saktibuanaperkasa.com/og-image.png',
+        width: 1200,
+        height: 630,
+        alt: 'PT Sakti Buana Perkasa Logo & Tagline',
+      },
+    ],
+    locale: 'id_ID',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'PT Sakti Buana Perkasa',
+    description: 'Perusahaan solusi fire & safety, keamanan, electrical, dan IT terpercaya.',
+    images: ['https://www.saktibuanaperkasa.com/og-image.png'],
+  },
+  robots: {
+    index: true,
+    follow: true,
   },
 }
 

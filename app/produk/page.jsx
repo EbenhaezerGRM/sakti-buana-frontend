@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import FadeIn from '@/components/FadeIn'; // <-- Impor komponen animasi
+import FadeIn from '@/components/FadeIn'; 
 
 async function getProducts() {
   const apiUrl = process.env.STRAPI_API_URL;
@@ -42,7 +42,7 @@ export default async function ProdukPage() {
               Produk Unggulan Kami
             </h1>
             <p className="text-lg text-gray-700 max-w-2xl mx-auto">
-              Solusi inovatif dan andal yang dirancang untuk mendorong kesuksesan bisnis Anda.
+              Produk andal yang dirancang untuk melindungi, mendukung, dan memperkuat bisnis Anda.
             </p>
           </div>
           
@@ -88,7 +88,7 @@ export default async function ProdukPage() {
                 Tidak ada produk yang dapat ditampilkan.
               </p>
               <p className="text-md text-gray-400 mt-2">
-                Pastikan produk di CMS sudah memiliki gambar dan terpublikasi.
+                Pastikan produk di CMS sudah terpublikasi.
               </p>
             </div>
           )}

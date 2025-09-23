@@ -1,12 +1,11 @@
 import Image from 'next/image';
-import FadeIn from '@/components/FadeIn'; // <-- Impor komponen animasi
+import FadeIn from '@/components/FadeIn';
 
 async function getSertifikasis() {
   const apiUrl = process.env.STRAPI_API_URL;
   const apiToken = process.env.STRAPI_API_TOKEN;
 
   if (!apiUrl || !apiToken) { return []; }
-  // Mengambil data sertifikasi dan gambar terkait (`gambarSertifikat`)
   const fetchUrl = `${apiUrl}/api/sertifikasis?populate=gambarSertifikat`;
   
   try {
@@ -32,7 +31,7 @@ export default async function SertifikatPage() {
       <FadeIn>
         <div className="text-center mb-16">
           <h1 className="text-4xl md:text-5xl font-bold text-dark-blue mb-3">Sertifikasi & Akreditasi</h1>
-          <p className="text-lg text-gray-700 max-w-2xl mx-auto">Pengakuan atas komitmen kami terhadap kualitas dan standar internasional.</p>
+          <p className="text-lg text-gray-700 max-w-2xl mx-auto">Bukti nyata komitmen kami dalam memenuhi standar kualitas nasional dan internasional.</p>
         </div>
 
         {certificates.length > 0 ? (
@@ -50,7 +49,6 @@ export default async function SertifikatPage() {
                   <div className="relative h-96 w-full mb-4 bg-gray-200 rounded-md overflow-hidden">
                     <Image src={fullImageUrl} alt={attrs.namaSertifikat || 'Gambar Sertifikat'} layout="fill" objectFit="contain" className="p-2"/>
                   </div>
-                  {/* Ganti 'namaSertifikat' jika nama field berbeda */}
                   <h3 className="text-xl font-bold text-base-black">{attrs.namaSertifikat || 'Nama Sertifikat'}</h3>
                   <h3 className="text-md text-base-black">Penerbit: {attrs.penerbit || 'Nama Penerbit'}</h3>
                 </div>
@@ -63,7 +61,7 @@ export default async function SertifikatPage() {
             Tidak ada sertifikasi yang dapat ditampilkan.
           </p>
           <p className="text-md text-gray-400 mt-2">
-            Pastikan sertifikasi di CMS sudah memiliki gambar dan terpublikasi.
+            Pastikan sertifikasi di CMS sudah terpublikasi.
           </p>
           </div>
         )}

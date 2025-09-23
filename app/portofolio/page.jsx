@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import FadeIn from '@/components/FadeIn'; // <-- Impor komponen animasi
+import FadeIn from '@/components/FadeIn'; 
 
 async function getPortofolios() {
   const apiUrl = process.env.STRAPI_API_URL;
@@ -23,10 +23,9 @@ async function getPortofolios() {
 
 export default async function PortofolioPage() {
   const projects = await getPortofolios();
-  // Filter di awal untuk menyederhanakan
+
   const validProjects = projects.filter(p => {
       const attrs = p.attributes || p;
-      // Item valid jika punya slug DAN punya gambar (bukan null dan ada isinya)
       return attrs.slug && attrs.gambarProjek && attrs.gambarProjek.length > 0;
   });
 
@@ -42,7 +41,6 @@ export default async function PortofolioPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {validProjects.map((project) => {
               const attrs = project.attributes || project;
-              // Kita sudah pastikan gambar ada, jadi kita bisa ambil dengan aman
               const imageUrlPath = attrs.gambarProjek[0].url; 
               const fullImageUrl = `${process.env.NEXT_PUBLIC_STRAPI_URL}${imageUrlPath}`;
 
@@ -67,7 +65,7 @@ export default async function PortofolioPage() {
                 Tidak ada portofolio yang dapat ditampilkan.
               </p>
               <p className="text-md text-gray-400 mt-2">
-                Pastikan portofolio di CMS sudah memiliki gambar dan terpublikasi.
+                Pastikan portofolio di CMS sudah terpublikasi.
               </p>
             </div>
         )}
