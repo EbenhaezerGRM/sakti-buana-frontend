@@ -43,7 +43,14 @@ export default async function BlogPage() {
               <Link href={`/blog/${attrs.slug}`} key={article.id} className="group block">
                 <div className="bg-white rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 h-full flex flex-col">
                   <div className="relative h-64 w-full overflow-hidden rounded-t-xl">
-                    <Image src={fullImageUrl} alt={attrs.judul} layout="fill" objectFit="cover" className="transition-transform duration-500 group-hover:scale-110"/>
+                    <Image
+                      src={fullImageUrl}
+                      alt={attrs.judul}
+                      fill
+                      className="object-cover transition-transform duration-500 group-hover:scale-110"
+                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                      priority
+                    />
                   </div>
                   <div className="p-6 flex flex-col flex-grow">
                     <h3 className="text-xl font-bold text-base-black mb-2 flex-grow">{attrs.judul}</h3>

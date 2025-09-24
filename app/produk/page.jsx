@@ -62,9 +62,11 @@ export default async function ProdukPage() {
                         <Image
                           src={fullImageUrl}
                           alt={`Gambar dari ${namaProduk}`}
-                          layout="fill"
-                          objectFit="cover"
-                          className="transition-transform duration-500 ease-in-out group-hover:scale-110"
+                          fill
+                          sizes="(max-width: 768px) 100vw,
+                                (max-width: 1200px) 50vw,
+                                33vw"
+                          className="object-cover transition-transform duration-500 ease-in-out group-hover:scale-110"
                         />
                       </div>
                       <div className="p-6 flex-grow flex flex-col">

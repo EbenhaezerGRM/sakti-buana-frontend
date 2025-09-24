@@ -19,14 +19,16 @@ async function getPortfolioBySlug(slug) {
 }
 
 export async function generateMetadata({ params }) {
-    const portfolio = await getPortfolioBySlug(params.slug);
+    const { slug } = await params; 
+    const portfolio = await getPortfolioBySlug(slug);
     if (!portfolio) return { title: 'Proyek Tidak Ditemukan' };
     const attrs = portfolio.attributes || portfolio;
     return { title: attrs.namaProjek, description: `Detail proyek ${attrs.namaProjek}.` };
 }
 
 export default async function PortfolioDetailPage({ params }) {
-  const portfolio = await getPortfolioBySlug(params.slug);
+  const { slug } = await params;
+  const portfolio = await getPortfolioBySlug(slug);
   if (!portfolio) notFound();
 
   const attrs = portfolio.attributes || portfolio;
@@ -62,16 +64,18 @@ export default async function PortfolioDetailPage({ params }) {
 
           {images.length > 0 ? (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-12">
-                  {images.map(img => (
-                      <div key={img.id} className="relative h-80 w-full shadow-lg rounded-lg overflow-hidden">
-                          <Image
-                              src={`${process.env.NEXT_PUBLIC_STRAPI_URL}${img.url}`}
-                              alt={img.alternativeText || `Gambar proyek ${namaProjek}`}
-                              layout="fill"
-                              objectFit="cover"
-                          />
-                      </div>
-                  ))}
+                {images.map((img, index) => (
+                  <div key={img.id} className="relative h-80 w-full shadow-lg rounded-lg overflow-hidden">
+                    <Image
+                      src={`${process.env.NEXT_PUBLIC_STRAPI_URL}${img.url}`}
+                      alt={img.alternativeText || `Gambar proyek ${namaProjek}`}
+                      fill
+                      className="object-cover"
+                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                      priority={index === 0} // ✅ hanya gambar pertama pakai priority
+                    />
+                  </div>
+                ))}
               </div>
           ) : (
               <div className="bg-gray-100 rounded-lg p-8 text-center text-gray-500 mb-12">

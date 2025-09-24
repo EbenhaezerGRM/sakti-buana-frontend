@@ -48,7 +48,14 @@ export default async function PortofolioPage() {
                 <Link href={`/portofolio/${attrs.slug}`} key={project.id} className="block group">
                   <div className="bg-white rounded-xl shadow-lg overflow-hidden transform hover:-translate-y-2 transition-all duration-300 h-full flex flex-col">
                     <div className="relative h-64 w-full">
-                      <Image src={fullImageUrl} alt={attrs.namaProjek || 'Gambar Proyek'} layout="fill" objectFit="cover" className="transition-transform duration-500 group-hover:scale-110"/>
+                      <Image
+                        src={fullImageUrl}
+                        alt={attrs.namaProjek || 'Gambar Proyek'}
+                        fill
+                        sizes="(max-width: 768px) 100vw, 50vw"
+                        className="object-cover transition-transform duration-500 group-hover:scale-110"
+                        priority
+                      />
                     </div>
                     <div className="p-6 flex flex-col flex-grow">
                       <p className="text-orange-primary font-semibold text-sm mb-1">{attrs.klien || 'Proyek'}</p>

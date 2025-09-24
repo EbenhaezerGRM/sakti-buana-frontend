@@ -9,14 +9,14 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center md:text-left">
           <div>
             <h3 className="text-xl font-bold text-white mb-4">PT Sakti Buana Perkasa</h3>
-            <p className="text-sm">Solusi terpadu di bidang pemadam kebakaran, safety, dan keamanan dengan komitmen melindungi manusia, aset, dan lingkungan.</p>
+            <p className="text-sm">Solusi profesional dalam fire protection, safety, security, electrical, dan IT infrastructure untuk mendukung keselamatan dan kelancaran bisnis Anda.</p>
           </div>
           <div>
             <h3 className="text-lg font-semibold text-white mb-4">Navigasi</h3>
             <ul className="space-y-2 text-sm">
               <li><Link href="/produk" className="hover:text-orange-primary transition-colors">Produk</Link></li>
               <li><Link href="/layanan" className="hover:text-orange-primary transition-colors">Layanan</Link></li>
-              <li><Link href="/hubungi-kami" className="hover:text-orange-primary transition-colors">Hubungi Kami</Link></li>
+              <li><Link href="/kontak" className="hover:text-orange-primary transition-colors">Hubungi Kami</Link></li>
             </ul>
           </div>
           <div>
@@ -24,7 +24,7 @@ export default function Footer() {
             <div className="text-sm space-y-2">
               <p>Graha Tabayama Jl. Jenderal Ahmad Yani No. 75, Lantai 4, Unit 4 Kelurahan Marga Jaya, Kecamatan Bekasi Selatan Kota Bekasi, Jawa Barat 17141 Indonesia.</p>
               <p>Email: ptsaktibuanaperkasa@gmail.com</p>
-              <p>Phone: 0811 - 8000 - 1724</p>
+              <p>WhatsApp / Telepon: 0811 - 8000 - 1724</p>
             </div>
           </div>
         </div>

@@ -19,14 +19,16 @@ async function getArticleBySlug(slug) {
 }
 
 export async function generateMetadata({ params }) {
-    const article = await getArticleBySlug(params.slug);
-    if (!article) return { title: 'Artikel Tidak Ditemukan' };
+  const { slug } = await params;
+    const article = await getArticleBySlug(slug);
+    if (!article) return { title: 'Artikel Tidak Dtemukan' };
     const attrs = article.attributes || article;
     return { title: attrs.judul };
 }
 
 export default async function ArticleDetailPage({ params }) {
-  const article = await getArticleBySlug(params.slug);
+  const { slug } = await params;
+  const article = await getArticleBySlug(slug);
   if (!article) notFound();
 
   const attrs = article.attributes || article;
@@ -53,7 +55,14 @@ export default async function ArticleDetailPage({ params }) {
         <div className="container mx-auto max-w-4xl py-20 px-6">
           {fullImageUrl && (
             <div className="relative h-96 w-full rounded-xl overflow-hidden shadow-lg mb-8">
-              <Image src={fullImageUrl} alt={judul} layout="fill" objectFit="cover" />
+              <Image
+                src={fullImageUrl}
+                alt={judul}
+                fill
+                className="object-cover"
+                sizes="100vw"
+                priority
+              />
             </div>
           )}
           <h1 className="text-4xl md:text-5xl font-bold text-dark-blue mb-4 leading-tight">{judul}</h1>

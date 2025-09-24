@@ -1,26 +1,57 @@
 export default async function sitemap() {
-  const baseUrl = "https://www.namadomainanda.com"; // Ganti dengan domain Anda nanti
+  const baseUrl = "https://www.saktibuanaperkasa.com";
+  const apiBase = "https://api.saktibuanaperkasa.com/api";
 
-  // Tambahkan URL statis
-  const staticRoutes = [
-    '/',
-    '/produk',
-    '/layanan',
-    '/portofolio',
-    '/sertifikat',
-    '/tentang',
-    '/hubungi-kami',
-    '/blog'
-  ].map((route) => ({
-    url: `${baseUrl}${route}`,
-    lastModified: new Date().toISOString(),
+  const [artikelsRes, portofoliosRes, produksRes] = await Promise.all([
+    fetch(`${apiBase}/artikels?populate=slug`),
+    fetch(`${apiBase}/portofolios?populate=slug`),
+    fetch(`${apiBase}/produks?populate=slug`),
+  ]);
+
+  const artikelsData = await artikelsRes.json();
+  const portofoliosData = await portofoliosRes.json();
+  const produksData = await produksRes.json();
+
+  const artikelUrls = artikelsData.data.map((item) => ({
+    url: `${baseUrl}/blog/${item.attributes.slug}`,
+    lastModified: item.attributes.updatedAt,
+    changefreq: 'weekly',
+    priority: 0.6,
   }));
 
-  // Nanti Anda bisa fetch URL dinamis dari Strapi (produk, blog) dan menggabungkannya di sini
-  // Contoh:
-  // const productUrls = await fetch(...);
-  // const blogUrls = await fetch(...);
-  // return [...staticRoutes, ...productUrls, ...blogUrls];
+  const portofolioUrls = portofoliosData.data.map((item) => ({
+    url: `${baseUrl}/portofolio/${item.attributes.slug}`,
+    lastModified: item.attributes.updatedAt,
+    changefreq: 'monthly',
+    priority: 0.6,
+  }));
 
-  return staticRoutes;
+  const produkUrls = produksData.data.map((item) => ({
+    url: `${baseUrl}/produk/${item.attributes.slug}`,
+    lastModified: item.attributes.updatedAt,
+    changefreq: 'weekly',
+    priority: 0.8,
+  }));
+
+  const staticRoutes = [
+    { route: '/', priority: 1.0, changefreq: 'daily' },
+    { route: '/produk', priority: 0.8, changefreq: 'weekly' },
+    { route: '/portofolio', priority: 0.7, changefreq: 'monthly' },
+    { route: '/blog', priority: 0.6, changefreq: 'weekly' },
+    { route: '/sertifikasi', priority: 0.6, changefreq: 'yearly' },
+    { route: '/tentang-kami', priority: 0.7, changefreq: 'yearly' },
+    { route: '/kontak', priority: 0.9, changefreq: 'yearly' },
+  ].map(({ route, priority, changefreq }) => ({
+    url: `${baseUrl}${route}`,
+    lastModified: new Date().toISOString(),
+    changefreq,
+    priority,
+  }));
+
+  return [
+    ...staticRoutes,
+    ...artikelUrls,
+    ...portofolioUrls,
+    ...produkUrls,
+  ];
 }

@@ -4,28 +4,27 @@ import { notFound } from 'next/navigation';
 import FadeIn from '@/components/FadeIn'; 
 
 async function getProductBySlug(slug) {
-    const apiUrl = process.env.STRAPI_API_URL;
-    const apiToken = process.env.STRAPI_API_TOKEN;
-    const fetchUrl = `${apiUrl}/api/produks?filters[slug][$eq]=${slug}&populate=*`;
-    try {
-        const res = await fetch(fetchUrl, { cache: 'no-store', headers: { 'Authorization': `Bearer ${apiToken}` } });
-        if (!res.ok) return null;
-        const response = await res.json();
-        if (response.data.length === 0) return null;
-        return response.data[0];
-    } catch (error) {
-        console.error("Error fetching single product:", error);
-        return null;
-    }
+  const apiUrl = process.env.STRAPI_API_URL;
+  const apiToken = process.env.STRAPI_API_TOKEN;
+  const fetchUrl = `${apiUrl}/api/produks?filters[slug][$eq]=${slug}&populate=*`;
+  try {
+    const res = await fetch(fetchUrl, { cache: 'no-store', headers: { 'Authorization': `Bearer ${apiToken}` } });
+    if (!res.ok) return null;
+    const response = await res.json();
+    if (response.data.length === 0) return null;
+    return response.data[0];
+  } catch (error) {
+    console.error("Error fetching single product:", error);
+    return null;
+  }
 }
 
-export async function generateMetadata({ params }) {
+export async function generateMetadata({ params: paramsPromise }) {
+  const params = await paramsPromise; 
   const product = await getProductBySlug(params.slug);
 
   if (!product) {
-    return {
-      title: 'Produk Tidak Ditemukan',
-    };
+    return { title: 'Produk Tidak Ditemukan' };
   }
   
   const attrs = product.attributes || product;
@@ -35,7 +34,8 @@ export async function generateMetadata({ params }) {
   };
 }
 
-export default async function ProductDetailPage({ params }) {
+export default async function ProductDetailPage({ params: paramsPromise }) {
+  const params = await paramsPromise;
   const product = await getProductBySlug(params.slug);
 
   if (!product) {
@@ -43,7 +43,7 @@ export default async function ProductDetailPage({ params }) {
   }
 
   const attrs = product.attributes || product;
-  const { namaProduk, deskripsi, gambarProduk } = attrs;
+  const { namaProduk, deskripsi } = attrs;
 
   const imageUrlPath = attrs.gambarProduk?.data?.attributes?.url || attrs.gambarProduk?.url;
   const fullImageUrl = imageUrlPath ? `${process.env.NEXT_PUBLIC_STRAPI_URL}${imageUrlPath}` : null;
@@ -75,8 +75,10 @@ export default async function ProductDetailPage({ params }) {
                 <Image
                   src={fullImageUrl}
                   alt={`Gambar detail dari ${namaProduk}`}
-                  layout="fill"
-                  objectFit="cover"
+                  fill
+                  sizes="(max-width: 768px) 100vw, 50vw" 
+                  className="object-cover"
+                  priority 
                 />
               ) : (
                 <div className="bg-gray-100 h-full w-full flex items-center justify-center">

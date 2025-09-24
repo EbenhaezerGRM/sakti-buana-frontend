@@ -22,12 +22,11 @@ export default function TentangPage() {
         <section className="container mx-auto py-20 px-6">
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div className="relative w-full h-80 rounded-xl overflow-hidden shadow-2xl">
-              {/* <Image 
-                src="/path/to/your/image.jpg" 
-                alt="Tim Sakti Buana Perkasa"
-                layout="fill"
-                objectFit="cover"
-              /> */}
+              <img 
+                src="images/tentangKami.png" 
+                alt="Tim PT Sakti Buana Perkasa"
+                className="w-full h-full object-cover"
+              />
             </div>
             <div>
               <h2 className="text-3xl font-bold text-dark-blue mb-4">Visi & Misi Kami</h2>
@@ -57,7 +56,7 @@ export default function TentangPage() {
                 <p className="text-lg text-gray-700 max-w-2xl mx-auto mb-8">
                   Diskusikan kebutuhan Anda dengan tim ahli kami untuk menemukan solusi terbaik bagi bisnis Anda.
                 </p>
-                <Link href="/hubungi-kami" className="inline-block bg-fire-red text-white font-bold py-3 px-8 rounded-lg text-lg hover:bg-red-800 transition-all duration-300 transform hover:scale-105 shadow-xl">
+                <Link href="/kontak" className="inline-block bg-fire-red text-white font-bold py-3 px-8 rounded-lg text-lg hover:bg-red-800 transition-all duration-300 transform hover:scale-105 shadow-xl">
                   Hubungi Kami Sekarang
                 </Link>
             </div>

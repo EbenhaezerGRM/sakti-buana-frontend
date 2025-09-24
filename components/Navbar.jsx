@@ -17,8 +17,8 @@ export default function Navbar() {
     { href: '/produk', label: 'Produk' },
     { href: '/layanan', label: 'Layanan' },
     { href: '/portofolio', label: 'Portofolio' },
-    { href: '/sertifikat', label: 'Sertifikat' },
-    { href: '/tentang', label: 'Tentang' },
+    { href: '/sertifikasi', label: 'Sertifikasi' },
+    { href: '/about', label: 'Tentang' },
     { href: '/blog', label: 'Blog' }
   ];
 
@@ -27,7 +27,11 @@ export default function Navbar() {
       <header className="bg-base-black/95 text-white sticky top-0 z-50 shadow-lg backdrop-blur-sm border-b border-gray-800">
         <div className="container mx-auto flex justify-between items-center p-4">
           <Link href="/" className="text-2xl font-bold text-orange-primary hover:text-orange-300 transition-colors">
-            Sakti Buana Perkasa
+            <img 
+              src="/images/logo.png" 
+              alt="PT Sakti Buana Perkasa" 
+              className="h-12 w-auto"
+            />
           </Link>
 
           <nav className="hidden md:flex items-center space-x-7">
@@ -40,7 +44,7 @@ export default function Navbar() {
                 </li>
               ))}
             </ul>
-            <Link href="/hubungi-kami" className="bg-fire-red text-white font-bold py-2 px-5 rounded-lg hover:bg-red-800 transition-all duration-300 transform hover:scale-105">
+            <Link href="/kontak" className="bg-fire-red text-white font-bold py-2 px-5 rounded-lg hover:bg-red-800 transition-all duration-300 transform hover:scale-105">
               Hubungi Kami
             </Link>
           </nav>
@@ -53,7 +57,6 @@ export default function Navbar() {
         </div>
       </header>
 
-      {/* Menu Overlay untuk Mobile */}
       <div className={`fixed inset-0 bg-base-black/95 backdrop-blur-sm z-50 transform transition-transform duration-300 ease-in-out ${isMenuOpen ? 'translate-x-0' : 'translate-x-full'} md:hidden`}>
         <div className="flex justify-end p-5">
           <button onClick={() => setIsMenuOpen(false)} className="text-white">
@@ -61,8 +64,8 @@ export default function Navbar() {
           </button>
         </div>
         <nav className="flex flex-col items-center justify-center h-full -mt-16">
-          <ul className="text-center space-y-8">
-            {[...navLinks, { href: '/hubungi-kami', label: 'Hubungi Kami' }].map((link) => (
+          <ul className="text-center space-y-8 text-white">
+            {[...navLinks, { href: '/kontak', label: 'Hubungi Kami' }].map((link) => (
               <li key={link.href}>
                 <Link href={link.href} className={`text-3xl font-bold transition-colors ${pathname === link.href ? 'text-orange-primary' : 'hover:text-orange-primary'}`}>
                   {link.label}

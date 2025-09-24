@@ -47,10 +47,17 @@ export default async function SertifikatPage() {
               return (
                 <div key={cert.id} className="bg-white p-6 rounded-xl shadow-lg text-center w-full max-w-sm transform hover:-translate-y-2 transition-all duration-300">
                   <div className="relative h-96 w-full mb-4 bg-gray-200 rounded-md overflow-hidden">
-                    <Image src={fullImageUrl} alt={attrs.namaSertifikat || 'Gambar Sertifikat'} layout="fill" objectFit="contain" className="p-2"/>
+                    <Image
+                      src={fullImageUrl}
+                      alt={attrs.namaSertifikat || 'Gambar Sertifikat'}
+                      fill
+                      className="object-contain p-2"
+                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                      priority
+                    />
                   </div>
                   <h3 className="text-xl font-bold text-base-black">{attrs.namaSertifikat || 'Nama Sertifikat'}</h3>
-                  <h3 className="text-md text-base-black">Penerbit: {attrs.penerbit || 'Nama Penerbit'}</h3>
+                  <h3 className="text-md text-base-black">{attrs.penerbit || 'Nama Penerbit'}</h3>
                 </div>
               );
             })}
