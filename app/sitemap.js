@@ -1,57 +1,80 @@
+async function fetchCollection(collectionName) {
+    const apiUrl = process.env.STRAPI_API_URL;
+    const apiToken = process.env.STRAPI_API_TOKEN;
+    if (!apiUrl || !apiToken) return [];
+    
+    try {
+        const res = await fetch(`${apiUrl}/api/${collectionName}?fields[0]=slug&fields[1]=updatedAt`, {
+            headers: { 'Authorization': `Bearer ${apiToken}` }
+        });
+        if (!res.ok) return [];
+        const response = await res.json();
+        return response.data || [];
+    } catch (error) {
+        console.error(`Error fetching ${collectionName}:`, error);
+        return [];
+    }
+}
+
 export default async function sitemap() {
   const baseUrl = "https://www.saktibuanaperkasa.com";
-  const apiBase = "https://api.saktibuanaperkasa.com/api";
 
-  const [artikelsRes, portofoliosRes, produksRes] = await Promise.all([
-    fetch(`${apiBase}/artikels?populate=slug`),
-    fetch(`${apiBase}/portofolios?populate=slug`),
-    fetch(`${apiBase}/produks?populate=slug`),
+  const [products, portfolios, articles] = await Promise.all([
+    fetchCollection('produks'),
+    fetchCollection('portofolios'),
+    fetchCollection('artikels'), 
   ]);
 
-  const artikelsData = await artikelsRes.json();
-  const portofoliosData = await portofoliosRes.json();
-  const produksData = await produksRes.json();
+  const productUrls = products.map((item) => {
+    const attrs = item.attributes || item;
+    return {
+      url: `${baseUrl}/produk/${attrs.slug}`,
+      lastModified: new Date(attrs.updatedAt).toISOString(),
+      changeFrequency: 'weekly',
+      priority: 0.8,
+    };
+  });
+  
+  const portfolioUrls = portfolios.map((item) => {
+    const attrs = item.attributes || item;
+    return {
+      url: `${baseUrl}/portofolio/${attrs.slug}`,
+      lastModified: new Date(attrs.updatedAt).toISOString(),
+      changeFrequency: 'monthly',
+      priority: 0.7,
+    };
+  });
 
-  const artikelUrls = artikelsData.data.map((item) => ({
-    url: `${baseUrl}/blog/${item.attributes.slug}`,
-    lastModified: item.attributes.updatedAt,
-    changefreq: 'weekly',
-    priority: 0.6,
-  }));
-
-  const portofolioUrls = portofoliosData.data.map((item) => ({
-    url: `${baseUrl}/portofolio/${item.attributes.slug}`,
-    lastModified: item.attributes.updatedAt,
-    changefreq: 'monthly',
-    priority: 0.6,
-  }));
-
-  const produkUrls = produksData.data.map((item) => ({
-    url: `${baseUrl}/produk/${item.attributes.slug}`,
-    lastModified: item.attributes.updatedAt,
-    changefreq: 'weekly',
-    priority: 0.8,
-  }));
+  const articleUrls = articles.map((item) => {
+    const attrs = item.attributes || item;
+    return {
+      url: `${baseUrl}/blog/${attrs.slug}`,
+      lastModified: new Date(attrs.updatedAt).toISOString(),
+      changeFrequency: 'weekly',
+      priority: 0.6,
+    };
+  });
 
   const staticRoutes = [
-    { route: '/', priority: 1.0, changefreq: 'daily' },
-    { route: '/produk', priority: 0.8, changefreq: 'weekly' },
-    { route: '/portofolio', priority: 0.7, changefreq: 'monthly' },
-    { route: '/blog', priority: 0.6, changefreq: 'weekly' },
-    { route: '/sertifikasi', priority: 0.6, changefreq: 'yearly' },
-    { route: '/tentang-kami', priority: 0.7, changefreq: 'yearly' },
-    { route: '/kontak', priority: 0.9, changefreq: 'yearly' },
-  ].map(({ route, priority, changefreq }) => ({
+    { route: '/', priority: 1.0, changeFrequency: 'daily' },
+    { route: '/produk', priority: 0.9, changeFrequency: 'weekly' },
+    { route: '/layanan', priority: 0.8, changeFrequency: 'monthly' },
+    { route: '/portofolio', priority: 0.8, changeFrequency: 'monthly' },
+    { route: '/sertifikat', priority: 0.6, changeFrequency: 'yearly' },
+    { route: '/tentang', priority: 0.7, changeFrequency: 'yearly' },
+    { route: '/hubungi-kami', priority: 0.5, changeFrequency: 'yearly' },
+    { route: '/blog', priority: 0.7, changeFrequency: 'weekly' },
+  ].map(({ route, priority, changeFrequency }) => ({
     url: `${baseUrl}${route}`,
     lastModified: new Date().toISOString(),
-    changefreq,
+    changeFrequency,
     priority,
   }));
 
   return [
     ...staticRoutes,
-    ...artikelUrls,
-    ...portofolioUrls,
-    ...produkUrls,
+    ...productUrls,
+    ...portfolioUrls,
+    ...articleUrls,
   ];
 }
