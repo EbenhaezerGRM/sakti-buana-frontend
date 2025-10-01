@@ -4,84 +4,36 @@ import FadeIn from '@/components/FadeIn';
 
 export const metadata = {
   title: 'Produk Unggulan - PT Sakti Buana Perkasa',
-  description:
-    'Temukan produk unggulan dari PT Sakti Buana Perkasa. Produk andal untuk mekanikal, elektrikal, dan fire protection dengan kualitas terbaik.',
-  alternates: {
-    canonical: 'https://www.saktibuanaperkasa.com/produk',
-  },
-  openGraph: {
-    title: 'Produk Unggulan - PT Sakti Buana Perkasa',
-    description:
-      'Produk mekanikal, elektrikal, dan fire protection terbaik untuk mendukung bisnis Anda.',
-    url: 'https://www.saktibuanaperkasa.com/produk',
-    siteName: 'PT Sakti Buana Perkasa',
-    images: [
-      {
-        url: 'https://www.saktibuanaperkasa.com/og-image.png',
-        width: 1200,
-        height: 630,
-        alt: 'Produk PT Sakti Buana Perkasa',
-      },
-    ],
-    type: 'website',
-  },
+  description: 'Temukan produk unggulan dari PT Sakti Buana Perkasa. Produk andal untuk mekanikal, elektrikal, dan fire protection dengan kualitas terbaik.',
 };
 
-async function getProducts() {
-  const apiUrl = process.env.STRAPI_API_URL;
-  const apiToken = process.env.STRAPI_API_TOKEN;
+const staticProducts = [
+  {
+    id: 1,
+    namaProduk: 'Panel Listrik Tegangan Rendah',
+    slug: 'panel-listrik-tegangan-rendah',
+    imageUrl: '/images/produk-1.jpg', 
+    deskripsiSingkat: 'Panel distribusi listrik yang andal dan aman untuk berbagai kebutuhan industri.'
+  },
+  {
+    id: 2,
+    namaProduk: 'Sistem Pompa Hydrant',
+    slug: 'sistem-pompa-hydrant',
+    imageUrl: '/images/produk-2.jpg',
+    deskripsiSingkat: 'Solusi fire protection lengkap dengan pompa hydrant berkualitas tinggi.'
+  },
+  {
+    id: 3,
+    namaProduk: 'Kabel Tray & Ladder',
+    slug: 'kabel-tray-ladder',
+    imageUrl: '/images/produk-3.jpg',
+    deskripsiSingkat: 'Manajemen kabel yang rapi dan terstruktur untuk instalasi elektrikal Anda.'
+  },
+];
 
-  if (!apiUrl || !apiToken) {
-    console.error('Environment variables STRAPI_API_URL atau STRAPI_API_TOKEN belum diatur.');
-    return [];
-  }
-
-  const fetchUrl = `${apiUrl}/api/produks?populate=gambarProduk`;
-
-  try {
-    const res = await fetch(fetchUrl, { 
-      cache: 'no-store',
-      headers: { 'Authorization': `Bearer ${apiToken}` }
-    });
-
-    if (!res.ok) {
-      throw new Error(`Gagal mengambil data produk: ${res.status} ${res.statusText}`);
-    }
-
-    const response = await res.json();
-    return response.data || [];
-  } catch (error) {
-    console.error("Error saat mengambil data produk:", error);
-    return [];
-  }
-}
-
-export default async function ProdukPage() {
-  const products = await getProducts();
-  const validProducts = products.filter(p => ((p.attributes || p).gambarProduk?.data?.attributes?.url || (p.attributes || p).gambarProduk?.url));
-
-  const productListSchema = {
-    "@context": "https://schema.org",
-    "@type": "ItemList",
-    name: "Daftar Produk PT Sakti Buana Perkasa",
-    itemListElement: validProducts.map((product, index) => {
-      const attrs = product.attributes || product;
-      return {
-        "@type": "Product",
-        position: index + 1,
-        name: attrs.namaProduk,
-        url: `https://www.saktibuanaperkasa.com/produk/${attrs.slug}`,
-      };
-    }),
-  };
-
+export default function ProdukPage() {
   return (
     <div className="bg-slate-50">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(productListSchema) }}
-      />
-
       <FadeIn>
         <div className="container mx-auto py-20 px-6">
           <div className="text-center mb-16">
@@ -93,54 +45,33 @@ export default async function ProdukPage() {
             </p>
           </div>
           
-          {validProducts.length > 0 ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10">
-              {validProducts.map((product) => {
-                const attrs = product.attributes || product;
-                const imageUrlPath = attrs.gambarProduk?.data?.attributes?.url || attrs.gambarProduk?.url;
-                const { namaProduk, slug } = attrs;
-                const fullImageUrl = `${process.env.NEXT_PUBLIC_STRAPI_URL}${imageUrlPath}`;
-
-                return (
-                  <Link href={`/produk/${slug}`} key={product.id} className="group block">
-                    <div className="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 ease-in-out flex flex-col h-full transform hover:-translate-y-2 border-b-4 border-transparent group-hover:border-orange-primary">
-                      <div className="relative h-64 w-full overflow-hidden">
-                        <Image
-                          src={fullImageUrl}
-                          alt={`Gambar dari ${namaProduk}`}
-                          fill
-                          sizes="(max-width: 768px) 100vw,
-                                (max-width: 1200px) 50vw,
-                                33vw"
-                          className="object-cover transition-transform duration-500 ease-in-out group-hover:scale-110"
-                          priority
-                        />
-                      </div>
-                      <div className="p-6 flex-grow flex flex-col">
-                        <h3 className="text-xl font-bold text-base-black flex-grow" title={namaProduk}>
-                          {namaProduk}
-                        </h3>
-                        <div className="mt-4">
-                          <span className="text-orange-primary font-bold text-lg group-hover:text-fire-red transition-colors duration-300">
-                            Lihat Detail →
-                          </span>
-                        </div>
-                      </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10">
+            {staticProducts.map((product) => (
+              <Link href={`/produk/${product.slug}`} key={product.id} className="group block">
+                <div className="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 ease-in-out flex flex-col h-full transform hover:-translate-y-2 border-b-4 border-transparent group-hover:border-orange-primary">
+                  <div className="relative h-64 w-full overflow-hidden">
+                    <Image
+                      src={product.imageUrl}
+                      alt={`Gambar dari ${product.namaProduk}`}
+                      fill
+                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                      className="object-cover transition-transform duration-500 ease-in-out group-hover:scale-110"
+                    />
+                  </div>
+                  <div className="p-6 flex-grow flex flex-col">
+                    <h3 className="text-xl font-bold text-base-black flex-grow" title={product.namaProduk}>
+                      {product.namaProduk}
+                    </h3>
+                    <div className="mt-4">
+                      <span className="text-orange-primary font-bold text-lg group-hover:text-fire-red transition-colors duration-300">
+                        Lihat Detail →
+                      </span>
                     </div>
-                  </Link>
-                );
-              })}
-            </div>
-          ) : (
-            <div className="text-center py-16 border-2 border-dashed rounded-lg mt-8">
-              <p className="text-xl text-gray-500">
-                Tidak ada produk yang dapat ditampilkan.
-              </p>
-              <p className="text-md text-gray-400 mt-2">
-                Pastikan produk di CMS sudah terpublikasi.
-              </p>
-            </div>
-          )}
+                  </div>
+                </div>
+              </Link>
+            ))}
+          </div>
         </div>
       </FadeIn>
     </div>

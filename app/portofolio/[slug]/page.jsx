@@ -1,100 +1,106 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import FadeIn from '@/components/FadeIn';
 
-async function getPortfolioBySlug(slug) {
-    const apiUrl = process.env.STRAPI_API_URL;
-    const apiToken = process.env.STRAPI_API_TOKEN;
-    const fetchUrl = `${apiUrl}/api/portofolios?filters[slug][$eq]=${slug}&populate=gambarProjek`;
-    try {
-        const res = await fetch(fetchUrl, { cache: 'no-store', headers: { 'Authorization': `Bearer ${apiToken}` } });
-        if (!res.ok) return null;
-        const response = await res.json();
-        if (response.data.length === 0) return null;
-        return response.data[0];
-    } catch (error) {
-        return null;
-    }
+const staticProjects = [
+  {
+    id: 1,
+    namaProjek: 'Proyek Komponen Otomotif Presisi',
+    slug: 'proyek-komponen-otomotif',
+    klien: 'PT Otomotif Jaya',
+    imageUrl: '/images/proyek-a.jpg',
+    gallery: ['/images/proyek-a-detail1.jpg', '/images/proyek-a-detail2.jpg'],
+    deskripsiLengkap: 'Pembuatan komponen mesin presisi tinggi untuk salah satu manufaktur otomotif terkemuka di Indonesia. Proyek ini melibatkan penggunaan mesin CNC 5-axis untuk mencapai toleransi di bawah 5 mikron, memenuhi standar kualitas internasional yang ketat.'
+  },
+  {
+    id: 2,
+    namaProjek: 'Instalasi Panel Listrik Gedung Bertingkat',
+    slug: 'instalasi-panel-listrik',
+    klien: 'Gedung Perkantoran ABC',
+    imageUrl: '/images/proyek-b.jpg',
+    gallery: ['/images/proyek-b-detail1.jpg', '/images/proyek-b-detail2.jpg'],
+    deskripsiLengkap: 'Instalasi lengkap sistem panel distribusi listrik untuk gedung perkantoran 20 lantai. Proyek mencakup desain, perakitan panel LVMDP & SDP, serta instalasi di lokasi untuk memastikan distribusi daya yang aman, andal, dan efisien.'
+  },
+  {
+    id: 3,
+    namaProjek: 'Sistem Fire Protection Pabrik',
+    slug: 'sistem-fire-protection-pabrik',
+    klien: 'PT Manufaktur Aman',
+    imageUrl: '/images/proyek-c.jpg',
+    gallery: ['/images/proyek-c-detail1.jpg', '/images/proyek-c-detail2.jpg'],
+    deskripsiLengkap: 'Implementasi sistem fire protection terintegrasi untuk fasilitas pabrik seluas 5 hektar. Sistem mencakup pompa hydrant elektrik dan diesel, jaringan pipa, serta sistem sprinkler otomatis yang dirancang untuk proteksi maksimal.'
+  },
+];
+
+function getPortfolioBySlug(slug) {
+  return staticProjects.find(p => p.slug === slug);
 }
 
 export async function generateMetadata({ params }) {
-    const { slug } = await params; 
-    const portfolio = await getPortfolioBySlug(slug);
-    if (!portfolio) return { title: 'Proyek Tidak Ditemukan' };
-    const attrs = portfolio.attributes || portfolio;
-    return { title: attrs.namaProjek, description: `Detail proyek ${attrs.namaProjek}.` };
+  const project = getPortfolioBySlug(params.slug);
+  if (!project) {
+    return { title: 'Proyek Tidak Ditemukan' };
+  }
+  return {
+    title: project.namaProjek,
+    description: project.deskripsiLengkap.substring(0, 160)
+  };
 }
 
-export default async function PortfolioDetailPage({ params }) {
-  const { slug } = await params;
-  const portfolio = await getPortfolioBySlug(slug);
-  if (!portfolio) notFound();
+export default function PortfolioDetailPage({ params }) {
+  const project = getPortfolioBySlug(params.slug);
 
-  const attrs = portfolio.attributes || portfolio;
-  const { namaProjek, klien, deskripsiProjek } = attrs;
-  const images = attrs.gambarProjek || [];
+  if (!project) {
+    notFound();
+  }
 
-  const renderDeskripsi = (desc) => {
-    if (!desc || !Array.isArray(desc)) return <p className="text-gray-700">Deskripsi proyek tidak tersedia.</p>;
-    return desc.map((block, index) => (
-      <p key={index} className="mb-4 leading-relaxed text-gray-700">
-        {block.children.map(child => child.text).join('')}
-      </p>
-    ));
-  };
+  const { namaProjek, klien, deskripsiLengkap, gallery } = project;
 
   return (
     <div className="bg-white py-20 px-6">
-      <FadeIn>
-        <div className="container mx-auto max-w-5xl">
-
-          <div className="mb-8 text-md text-gray-600">
-            <Link href="/" className="hover:text-orange-primary">Beranda</Link>
-            <span className="mx-2">/</span>
-            <Link href="/portofolio" className="hover:text-orange-primary">Portofolio</Link>
-            <span className="mx-2">/</span>
-            <span className="font-semibold text-base-black">{namaProjek}</span>
-          </div>
-          
-          <div className="text-center mb-12">
-              <p className="text-orange-primary font-semibold">Klien: {klien || 'Tidak disebutkan'}</p>
-              <h1 className="text-4xl md:text-5xl font-bold text-dark-blue mt-2">{namaProjek}</h1>
-          </div>
-
-          {images.length > 0 ? (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-12">
-                {images.map((img, index) => (
-                  <div key={img.id} className="relative h-80 w-full shadow-lg rounded-lg overflow-hidden">
-                    <Image
-                      src={`${process.env.NEXT_PUBLIC_STRAPI_URL}${img.url}`}
-                      alt={img.alternativeText || `Gambar proyek ${namaProjek}`}
-                      fill
-                      className="object-cover"
-                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                      priority={index === 0} // ✅ hanya gambar pertama pakai priority
-                    />
-                  </div>
-                ))}
-              </div>
-          ) : (
-              <div className="bg-gray-100 rounded-lg p-8 text-center text-gray-500 mb-12">
-                  <p>Tidak ada gambar galeri untuk proyek ini.</p>
-              </div>
-          )}
-
-          <div className="prose max-w-none lg:prose-lg mx-auto">
-              <h2 className="text-3xl font-bold text-base-black mb-4">Deskripsi Proyek</h2>
-              {renderDeskripsi(deskripsiProjek)}
-          </div>
-          
-          <div className="text-center mt-16">
-              <Link href="/portofolio" className="text-orange-primary font-semibold hover:underline">
-                  ← Kembali ke Semua Portofolio
-              </Link>
-          </div>
+      <div className="container mx-auto max-w-5xl">
+        <div className="mb-8 text-md text-gray-600">
+          <Link href="/" className="hover:text-orange-primary">Beranda</Link>
+          <span className="mx-2">/</span>
+          <Link href="/portofolio" className="hover:text-orange-primary">Portofolio</Link>
+          <span className="mx-2">/</span>
+          <span className="font-semibold text-base-black">{namaProjek}</span>
         </div>
-      </FadeIn>
+        
+        <div className="text-center mb-12">
+            <p className="text-orange-primary font-semibold">Klien: {klien}</p>
+            <h1 className="text-4xl md:text-5xl font-bold text-dark-blue mt-2">{namaProjek}</h1>
+        </div>
+
+        {/* Galeri Gambar */}
+        {gallery && gallery.length > 0 && (
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-12">
+            {gallery.map((imgSrc, index) => (
+              <div key={index} className="relative h-80 w-full shadow-lg rounded-lg overflow-hidden">
+                <Image
+                  src={imgSrc}
+                  alt={`Gambar galeri proyek ${namaProjek} #${index + 1}`}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                  className="object-cover"
+                />
+              </div>
+            ))}
+          </div>
+        )}
+
+        {/* Deskripsi Proyek */}
+        <div className="prose max-w-none lg:prose-lg mx-auto">
+          <h2 className="text-3xl font-bold text-base-black mb-4">Detail Proyek</h2>
+          <p className="text-gray-700 leading-relaxed">{deskripsiLengkap}</p>
+        </div>
+        
+        <div className="text-center mt-16">
+            <Link href="/portofolio" className="text-orange-primary font-semibold hover:underline">
+                ← Kembali ke Semua Portofolio
+            </Link>
+        </div>
+      </div>
     </div>
   );
 }

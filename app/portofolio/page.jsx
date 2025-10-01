@@ -2,81 +2,71 @@ import Image from 'next/image';
 import Link from 'next/link';
 import FadeIn from '@/components/FadeIn'; 
 
-async function getPortofolios() {
-  const apiUrl = process.env.STRAPI_API_URL;
-  const apiToken = process.env.STRAPI_API_TOKEN;
+export const metadata = {
+  title: 'Portofolio Proyek - PT Sakti Buana Perkasa',
+  description: 'Lihat berbagai proyek sukses yang telah kami kerjakan di berbagai bidang industri, menunjukkan komitmen kami pada kualitas dan keunggulan.',
+};
 
-  if (!apiUrl || !apiToken) { return []; }
-  const fetchUrl = `${apiUrl}/api/portofolios?populate=gambarProjek`;
-  
-  try {
-    const res = await fetch(fetchUrl, { cache: 'no-store', headers: { 'Authorization': `Bearer ${apiToken}` } });
-    if (!res.ok) { throw new Error('Fetch failed'); }
-    const response = await res.json();
-    return response.data || [];
-  
-  } catch (error) {
-    console.error("Error saat mengambil data portofolio:", error);
-    return [];
-  }
-}
+const staticProjects = [
+  {
+    id: 1,
+    namaProjek: 'Proyek Komponen Otomotif Presisi',
+    slug: 'proyek-komponen-otomotif',
+    klien: 'PT Otomotif Jaya',
+    imageUrl: '/images/proyek-a.jpg',
+    deskripsiLengkap: 'Pembuatan komponen mesin presisi tinggi untuk salah satu manufaktur otomotif terkemuka di Indonesia, memenuhi standar kualitas internasional.'
+  },
+  {
+    id: 2,
+    namaProjek: 'Instalasi Panel Listrik Gedung Bertingkat',
+    slug: 'instalasi-panel-listrik',
+    klien: 'Gedung Perkantoran ABC',
+    imageUrl: '/images/proyek-b.jpg',
+    deskripsiLengkap: 'Instalasi lengkap sistem panel distribusi listrik untuk gedung perkantoran 20 lantai, memastikan distribusi daya yang aman dan efisien.'
+  },
+  {
+    id: 3,
+    namaProjek: 'Sistem Fire Protection Pabrik',
+    slug: 'sistem-fire-protection-pabrik',
+    klien: 'PT Manufaktur Aman',
+    imageUrl: '/images/proyek-c.jpg',
+    deskripsiLengkap: 'Implementasi sistem fire protection terintegrasi, termasuk pompa hydrant dan sistem sprinkler, untuk fasilitas pabrik seluas 5 hektar.'
+  },
+];
 
-export default async function PortofolioPage() {
-  const projects = await getPortofolios();
-
-  const validProjects = projects.filter(p => {
-      const attrs = p.attributes || p;
-      return attrs.slug && attrs.gambarProjek && attrs.gambarProjek.length > 0;
-  });
-
+export default function PortofolioPage() {
   return (
-    <div className="container mx-auto py-20 px-6">
-      <FadeIn>
-        <div className="text-center mb-16">
-          <h1 className="text-4xl md:text-5xl font-bold text-dark-blue mb-3">Portofolio Proyek Kami</h1>
-          <p className="text-lg text-gray-700 max-w-2xl mx-auto">Bukti nyata dari kualitas dan komitmen kami dalam menyelesaikan berbagai proyek.</p>
-        </div>
-
-        {validProjects.length > 0 ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {validProjects.map((project) => {
-              const attrs = project.attributes || project;
-              const imageUrlPath = attrs.gambarProjek[0].url; 
-              const fullImageUrl = `${process.env.NEXT_PUBLIC_STRAPI_URL}${imageUrlPath}`;
-
-              return (
-                <Link href={`/portofolio/${attrs.slug}`} key={project.id} className="block group">
-                  <div className="bg-white rounded-xl shadow-lg overflow-hidden transform hover:-translate-y-2 transition-all duration-300 h-full flex flex-col">
-                    <div className="relative h-64 w-full">
-                      <Image
-                        src={fullImageUrl}
-                        alt={attrs.namaProjek || 'Gambar Proyek'}
-                        fill
-                        sizes="(max-width: 768px) 100vw, 50vw"
-                        className="object-cover transition-transform duration-500 group-hover:scale-110"
-                        priority
-                      />
-                    </div>
-                    <div className="p-6 flex flex-col flex-grow">
-                      <p className="text-orange-primary font-semibold text-sm mb-1">{attrs.klien || 'Proyek'}</p>
-                      <h3 className="text-xl font-bold text-base-black">{attrs.namaProjek || 'Nama Proyek'}</h3>
-                    </div>
-                  </div>
-                </Link>
-              );
-            })}
+    <div className="bg-slate-50">
+      <div className="container mx-auto py-20 px-6">
+        <FadeIn>
+          <div className="text-center mb-16">
+            <h1 className="text-4xl md:text-5xl font-bold text-dark-blue mb-3">Portofolio Proyek Kami</h1>
+            <p className="text-lg text-gray-700 max-w-2xl mx-auto">Bukti nyata dari kualitas dan komitmen kami dalam menyelesaikan berbagai proyek.</p>
           </div>
-        ) : (
-            <div className="text-center py-16 border-2 border-dashed rounded-lg mt-8">
-              <p className="text-xl text-gray-500">
-                Tidak ada portofolio yang dapat ditampilkan.
-              </p>
-              <p className="text-md text-gray-400 mt-2">
-                Pastikan portofolio di CMS sudah terpublikasi.
-              </p>
-            </div>
-        )}
-      </FadeIn>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {staticProjects.map((project) => (
+              <Link href={`/portofolio/${project.slug}`} key={project.id} className="block group">
+                <div className="bg-white rounded-xl shadow-lg overflow-hidden transform hover:-translate-y-2 transition-all duration-300 h-full flex flex-col">
+                  <div className="relative h-64 w-full">
+                    <Image
+                      src={project.imageUrl}
+                      alt={project.namaProjek}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 50vw"
+                      className="object-cover transition-transform duration-500 group-hover:scale-110"
+                    />
+                  </div>
+                  <div className="p-6 flex flex-col flex-grow">
+                    <p className="text-orange-primary font-semibold text-sm mb-1">{project.klien}</p>
+                    <h3 className="text-xl font-bold text-base-black">{project.namaProjek}</h3>
+                  </div>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </FadeIn>
+      </div>
     </div>
   );
 }

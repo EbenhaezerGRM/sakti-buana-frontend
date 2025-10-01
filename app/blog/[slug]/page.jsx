@@ -1,86 +1,66 @@
-import Image from 'next/image';
-import Link from 'next/link';
+import dbConnect from '@/lib/mongodb';
+import Post from '@/models/Post';
 import { notFound } from 'next/navigation';
-import FadeIn from '@/components/FadeIn';
+import Link from 'next/link';
 
-async function getArticleBySlug(slug) {
-    const apiUrl = process.env.STRAPI_API_URL;
-    const apiToken = process.env.STRAPI_API_TOKEN;
-    const fetchUrl = `${apiUrl}/api/artikels?filters[slug][$eq]=${slug}&populate=gambarUtama`;
-    try {
-        const res = await fetch(fetchUrl, { cache: 'no-store', headers: { 'Authorization': `Bearer ${apiToken}` } });
-        if (!res.ok) return null;
-        const response = await res.json();
-        if (response.data.length === 0) return null;
-        return response.data[0];
-    } catch (error) {
-        return null;
-    }
+async function getPost(slug) {
+  await dbConnect();
+  const post = await Post.findOne({ slug });
+  return post;
 }
 
-export async function generateMetadata({ params }) {
-  const { slug } = await params;
-    const article = await getArticleBySlug(slug);
-    if (!article) return { title: 'Artikel Tidak Dtemukan' };
-    const attrs = article.attributes || article;
-    return { title: attrs.judul };
-}
-
-export default async function ArticleDetailPage({ params }) {
-  const { slug } = await params;
-  const article = await getArticleBySlug(slug);
-  if (!article) notFound();
-
-  const attrs = article.attributes || article;
-  const { judul, konten, penulis, publishedAt, gambarUtama } = attrs;
-  const imageUrlPath = gambarUtama?.data?.attributes?.url || gambarUtama?.url;
-  const fullImageUrl = imageUrlPath ? `${process.env.NEXT_PUBLIC_STRAPI_URL}${imageUrlPath}` : null;
-  
-  const publicationDate = new Date(publishedAt).toLocaleDateString('id-ID', {
-    year: 'numeric', month: 'long', day: 'numeric'
-  });
-
-  const renderKonten = (content) => {
-    if (!content || !Array.isArray(content)) return <p>Konten tidak tersedia.</p>;
-    return content.map((block, index) => (
-      <p key={index} className="mb-6 leading-relaxed text-lg text-gray-800">
-        {block.children.map(child => child.text).join('')}
-      </p>
-    ));
+// PERBAIKAN ERROR PARAMS: Menggunakan 'props' lalu 'props.params.slug'
+export async function generateMetadata(props) {
+  const post = await getPost(props.params.slug);
+  if (!post) {
+    return { title: 'Artikel Tidak Ditemukan' };
+  }
+  return { 
+    title: post.title,
+    description: post.content.substring(0, 160)
   };
+}
+
+// PERBAIKAN ERROR PARAMS: Menggunakan 'props' lalu 'props.params.slug'
+export default async function BlogPostPage(props) {
+  const post = await getPost(props.params.slug);
+  if (!post) {
+    notFound();
+  }
 
   return (
-    <div className="bg-white">
-      <FadeIn>
-        <div className="container mx-auto max-w-4xl py-20 px-6">
-          {fullImageUrl && (
-            <div className="relative h-96 w-full rounded-xl overflow-hidden shadow-lg mb-8">
-              <Image
-                src={fullImageUrl}
-                alt={judul}
-                fill
-                className="object-cover"
-                sizes="100vw"
-                priority
-              />
-            </div>
-          )}
-          <h1 className="text-4xl md:text-5xl font-bold text-dark-blue mb-4 leading-tight">{judul}</h1>
-          <div className="text-gray-500 mb-8">
-            <span>Ditulis oleh <strong>{penulis || 'Tim SBP'}</strong></span>
-            <span className="mx-2">•</span>
-            <span>Dipublikasikan pada {publicationDate}</span>
-          </div>
-          <div className="prose max-w-none lg:prose-xl">
-              {renderKonten(konten)}
-          </div>
-          <div className="text-center mt-16">
-              <Link href="/blog" className="text-orange-primary font-semibold hover:underline">
-                  ← Kembali ke Semua Artikel
-              </Link>
-          </div>
+    <div className="bg-white py-20">
+      <div className="container mx-auto max-w-3xl px-6">
+        {/* Navigasi Breadcrumbs */}
+        <div className="mb-8 text-md text-gray-600">
+          <Link href="/" className="hover:text-orange-primary">Beranda</Link>
+          <span className="mx-2">/</span>
+          <Link href="/blog" className="hover:text-orange-primary">Blog</Link>
+          <span className="mx-2">/</span>
+          <span className="font-semibold text-base-black truncate max-w-xs inline-block">{post.title}</span>
         </div>
-      </FadeIn>
+
+        <h1 className="text-4xl md:text-5xl font-bold text-dark-blue mb-4 leading-tight">{post.title}</h1>
+        <p className="text-gray-500 mb-8">
+          Dipublikasikan pada {new Date(post.createdAt).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })}
+        </p>
+
+        {/* --- PERBAIKAN TATA LETAK PARAGRAF (TANPA PLUGIN) --- */}
+        <div className="max-w-none text-base-black">
+          {post.content.split('\n').map((paragraph, index) => (
+            <p key={index} className="mb-6 text-lg leading-relaxed text-justify">
+              {paragraph}
+            </p>
+          ))}
+        </div>
+        {/* --- AKHIR PERBAIKAN --- */}
+
+        <div className="text-center mt-16">
+            <Link href="/blog" className="text-orange-primary font-semibold hover:underline">
+                ← Kembali ke Semua Artikel
+            </Link>
+        </div>
+      </div>
     </div>
   );
 }
