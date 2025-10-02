@@ -19,7 +19,7 @@ export default function Navbar() {
     { href: '/portofolio', label: 'Portofolio' },
     { href: '/sertifikasi', label: 'Sertifikasi' },
     { href: '/about', label: 'Tentang' },
-    { href: '/blog', label: 'Blog' }
+    // { href: '/blog', label: 'Blog' }
   ];
 
   return (

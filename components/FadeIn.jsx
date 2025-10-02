@@ -10,7 +10,6 @@ export default function FadeIn({ children }) {
     const observer = new IntersectionObserver(entries => {
       if (entries[0].isIntersecting) {
         setVisible(true);
-        // Hentikan observasi setelah elemen terlihat
         observer.unobserve(domRef.current);
       }
     });

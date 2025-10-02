@@ -22,7 +22,7 @@ export default async function sitemap() {
   const [products, portfolios, articles] = await Promise.all([
     fetchCollection('produks'),
     fetchCollection('portofolios'),
-    fetchCollection('artikels'), 
+    // fetchCollection('artikels'), 
   ]);
 
   const productUrls = products.map((item) => {
@@ -45,15 +45,15 @@ export default async function sitemap() {
     };
   });
 
-  const articleUrls = articles.map((item) => {
-    const attrs = item.attributes || item;
-    return {
-      url: `${baseUrl}/blog/${attrs.slug}`,
-      lastModified: new Date(attrs.updatedAt).toISOString(),
-      changeFrequency: 'weekly',
-      priority: 0.6,
-    };
-  });
+  // const articleUrls = articles.map((item) => {
+  //   const attrs = item.attributes || item;
+  //   return {
+  //     url: `${baseUrl}/blog/${attrs.slug}`,
+  //     lastModified: new Date(attrs.updatedAt).toISOString(),
+  //     changeFrequency: 'weekly',
+  //     priority: 0.6,
+  //   };
+  // });
 
   const staticRoutes = [
     { route: '/', priority: 1.0, changeFrequency: 'daily' },
@@ -63,7 +63,7 @@ export default async function sitemap() {
     { route: '/sertifikat', priority: 0.6, changeFrequency: 'yearly' },
     { route: '/tentang', priority: 0.7, changeFrequency: 'yearly' },
     { route: '/hubungi-kami', priority: 0.5, changeFrequency: 'yearly' },
-    { route: '/blog', priority: 0.7, changeFrequency: 'weekly' },
+    // { route: '/blog', priority: 0.7, changeFrequency: 'weekly' },
   ].map(({ route, priority, changeFrequency }) => ({
     url: `${baseUrl}${route}`,
     lastModified: new Date().toISOString(),
@@ -75,6 +75,6 @@ export default async function sitemap() {
     ...staticRoutes,
     ...productUrls,
     ...portfolioUrls,
-    ...articleUrls,
+    // ...articleUrls,
   ];
 }
