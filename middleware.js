@@ -1,12 +1,6 @@
-import { auth } from '@/auth';
+export { auth as middleware } from "@/auth";
 
-export default auth((req) => {
-  if (!req.auth && req.nextUrl.pathname.startsWith('/admin')) {
-    const newUrl = new URL('/login', req.nextUrl.origin);
-    return Response.redirect(newUrl);
-  }
-});
-
+// Middleware ini akan melindungi semua halaman yang diawali dengan /admin
 export const config = {
   matcher: ['/admin/:path*'],
 };

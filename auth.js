@@ -23,28 +23,13 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
       }
     })
   ],
-  callbacks: {
-    authorized({ auth, request: { nextUrl } }) {
-      const isLoggedIn = !!auth?.user;
-      const isOnDashboard = nextUrl.pathname.startsWith('/admin');
-      if (isOnDashboard) {
-        if (isLoggedIn) return true;
-        return false; // Redirect ke halaman login
-      } else if (isLoggedIn) {
-        // Jika sudah login dan mencoba akses halaman login, arahkan ke dashboard
-        if (nextUrl.pathname.startsWith('/login')) {
-          return Response.redirect(new URL('/admin/dashboard', nextUrl));
-        }
-        return true;
-      }
-      return true;
-    },
+  // V V V BAGIAN YANG HILANG ADA DI SINI V V V
+  session: {
+    strategy: 'jwt', // Menggunakan JSON Web Tokens untuk sesi
   },
+  secret: process.env.NEXTAUTH_SECRET, // Kunci rahasia untuk enkripsi sesi
+  // ^ ^ ^ AKHIR BAGIAN YANG HILANG ^ ^ ^
   pages: {
     signIn: '/login',
   },
-  session: {
-    strategy: 'jwt',
-  },
-  secret: process.env.NEXTAUTH_SECRET,
 });

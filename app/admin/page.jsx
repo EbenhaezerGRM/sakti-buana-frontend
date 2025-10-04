@@ -1,10 +1,9 @@
 'use client';
 
-import { useActionState, useRef } from 'react'; // <-- PERBAIKAN DI SINI
+import { useActionState, useRef } from 'react';
 import { useFormStatus } from 'react-dom';
 import { registerAdmin, changePassword, handleSignOut } from '@/lib/actions';
 
-// Tombol Submit Universal
 function SubmitButton({ text, pendingText }) {
   const { pending } = useFormStatus();
   return (
@@ -14,16 +13,10 @@ function SubmitButton({ text, pendingText }) {
   );
 }
 
-// Komponen Form untuk Registrasi
 function RegisterForm() {
     const [state, dispatch] = useActionState(registerAdmin, null);
     const formRef = useRef(null);
-
-    // Reset form jika berhasil
-    if (state?.success) {
-        formRef.current?.reset();
-    }
-    
+    if (state?.success && formRef.current) formRef.current.reset();
     return (
         <form ref={formRef} action={dispatch} className="space-y-4">
             <h2 className="text-2xl font-bold text-base-black mb-4 border-b pb-2">Registrasi Admin Baru</h2>
@@ -42,16 +35,10 @@ function RegisterForm() {
     );
 }
 
-// Komponen Form untuk Ganti Password
 function ChangePasswordForm() {
     const [state, dispatch] = useActionState(changePassword, null);
     const formRef = useRef(null);
-
-    // Reset form jika berhasil
-    if (state?.success) {
-        formRef.current?.reset();
-    }
-    
+    if (state?.success && formRef.current) formRef.current.reset();
     return (
         <form ref={formRef} action={dispatch} className="space-y-4">
             <h2 className="text-2xl font-bold text-base-black mb-4 border-b pb-2">Ganti Password Anda</h2>
@@ -70,7 +57,6 @@ function ChangePasswordForm() {
     );
 }
 
-// Halaman Admin Utama
 export default function AdminPage() {
   return (
     <div className="container mx-auto py-12 px-6 max-w-4xl">
@@ -82,7 +68,6 @@ export default function AdminPage() {
           </button>
         </form>
       </div>
-
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
         <div className="bg-white p-8 rounded-xl shadow-lg">
           <RegisterForm />
