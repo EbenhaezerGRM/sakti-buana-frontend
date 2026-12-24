@@ -10,7 +10,7 @@
   "dependencies": {
     "@fontsource/plus-jakarta-sans": "https://registry.npmjs.org/@fontsource/plus-jakarta-sans/-/plus-jakarta-sans-5.3.1.tgz",
     "lucide-react": "https://registry.npmjs.org/lucide-react/-/lucide-react-0.545.0.tgz",
-    "next": "^15.5.4",
+    "next": "15.5.9",
     "react": "^19.1.1",
     "react-dom": "^19.1.1"
   },
