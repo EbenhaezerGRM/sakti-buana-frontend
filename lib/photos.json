@@ -1,0 +1,47 @@
+{
+  "alarm": {
+    "author": "Ben Schumin",
+    "file": "Potomac_hall_facp.jpg",
+    "license": "3.0"
+  },
+  "apar": {
+    "author": "Dante Alighieri",
+    "file": "FireExtinguisherABC.jpg",
+    "license": "3.0"
+  },
+  "cctv": {
+    "author": "Hustvedt",
+    "file": "Three_Surveillance_cameras.jpg",
+    "license": "3.0"
+  },
+  "ac": {
+    "author": "Dinkun Chen",
+    "file": "DAIKIN_AIR_CONDITIONER_INDOOR_UNIT_%284%29.jpg",
+    "license": "4.0"
+  },
+  "kubikel": {
+    "author": "Mainstreetmark",
+    "file": "IndustrialSwitchgear.JPG",
+    "license": null
+  },
+  "genset": {
+    "author": "Gregsedits",
+    "file": "Caterpillar_%28Olympian%29_Generator_Set.jpg",
+    "license": "3.0"
+  },
+  "trafo": {
+    "author": "Gubbubu",
+    "file": "Budakeszitrafo.JPG",
+    "license": "3.0"
+  },
+  "jaringan": {
+    "author": "Dsimic",
+    "file": "19-inch_rackmount_Ethernet_switches_and_patch_panels.jpg",
+    "license": "4.0"
+  },
+  "hidran": {
+    "author": "Ben Schumin",
+    "file": "Downtown_Charlottesville_fire_hydrant.jpg",
+    "license": "2.5"
+  }
+}

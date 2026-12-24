@@ -1,15 +1,5 @@
-/** @type {import('next').NextConfig} */
-const nextConfig = {
-  images: {
-    remotePatterns: [
-      {
-        protocol: 'http',
-        hostname: 'localhost',
-        port: '1337',
-        pathname: '/uploads/**',
-      },
-    ],
-  },
+export default {
+  ...(process.env.NODE_ENV === "development" ? { distDir: ".next-dev" } : { output: "export" }),
+  trailingSlash: true,
+  images: { unoptimized: true },
 };
-
-export default nextConfig;

@@ -1,67 +1,119 @@
-import Image from 'next/image';
-import Link from 'next/link';
-import FadeIn from '@/components/FadeIn';
-
-const CheckIcon = () => (
-    <svg className="w-6 h-6 text-orange-primary mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path></svg>
-);
-
-export default function TentangPage() {
+import { Intro } from "../../components/Sections";
+import { address } from "../../lib/catalog";
+import {
+  ShieldCheck,
+  Globe2,
+  Medal,
+  ArrowUpRight,
+  Download,
+} from "lucide-react";
+import Link from "next/link";
+export const metadata = { title: "Tentang Kami" };
+const values = [
+  [ShieldCheck, "Sakti", "Kekuatan untuk menghadapi tantangan."],
+  [
+    Globe2,
+    "Buana",
+    "Dunia yang kita jaga melalui perlindungan terhadap kehidupan dan lingkungan.",
+  ],
+  [
+    Medal,
+    "Perkasa",
+    "Ketangguhan, kewibawaan, dan profesionalisme dalam bekerja.",
+  ],
+];
+const missions = [
+  "Menyediakan produk dan layanan proteksi kebakaran sesuai standar K3, nasional, dan internasional.",
+  "Menjaga kelancaran operasional pelanggan melalui sistem mekanikal, elektrikal, dan infrastruktur TI yang andal.",
+  "Mengutamakan keselamatan, keamanan, dan keandalan dalam setiap pekerjaan.",
+  "Memanfaatkan teknologi untuk membangun sistem yang efisien dan berkelanjutan.",
+  "Menumbuhkan budaya kerja yang profesional, disiplin, dan berintegritas.",
+];
+export default function Page() {
   return (
-    <div className="bg-white">
-      <FadeIn>
-        <section className="bg-slate-50 py-20">
-          <div className="container mx-auto text-center px-6">
-            <h1 className="text-4xl md:text-5xl font-bold text-dark-blue mb-3">Tentang Sakti Buana Perkasa</h1>
-            <p className="text-lg text-gray-700 max-w-3xl mx-auto">
-              General Kontraktor, Supplier Mekanikal & Elektrikal, Fire Protection Engineering, Spare Parts, Refilling APAR, Generator Set, Hydrant.
-            </p>
-          </div>
-        </section>
-
-        <section className="container mx-auto py-20 px-6">
-          <div className="grid md:grid-cols-2 gap-12 items-center">
-            <div className="relative w-full h-80 rounded-xl overflow-hidden shadow-2xl">
-              <img 
-                src="images/tentangKami.png" 
-                alt="Tim PT Sakti Buana Perkasa"
-                className="w-full h-full object-cover"
-              />
-            </div>
-            <div>
-              <h2 className="text-3xl font-bold text-dark-blue mb-4">Visi & Misi Kami</h2>
-              <div className="space-y-6">
-                <div>
-                  <h3 className="text-xl font-bold text-base-black mb-2">Visi</h3>
-                  <p className="text-gray-600 leading-relaxed">Menjadi perusahaan penyedia solusi fire & safety, keamanan, dan teknologi yang terpercaya, berwibawa, dan unggul, serta berkomitmen melindungi manusia, aset, dan lingkungan dengan standar nasional maupun internasional.</p>
-                </div>
-                <div>
-                  <h3 className="text-xl font-bold text-base-black mb-2">Misi</h3>
-                  <ul className="space-y-3 text-gray-600">
-                    <li className="flex items-start"><CheckIcon />Menyediakan produk dan layanan fire & safety yang berkualitas tinggi sesuai standar K3, nasional, dan internasional.</li>
-                    <li className="flex items-start"><CheckIcon />Mendukung kelancaran operasional perusahaan melalui solusi electrical, mechanical, dan IT infrastructure yang handal.</li>
-                    <li className="flex items-start"><CheckIcon />Mengutamakan keselamatan, keamanan, dan keandalan dalam setiap pekerjaan untuk membangun kepercayaan pelanggan.</li>
-                    <li className="flex items-start"><CheckIcon />Mendorong inovasi dan pemanfaatan teknologi demi menghadirkan sistem yang efisien, modern, dan berkelanjutan.</li>
-                    <li className="flex items-start"><CheckIcon />Menumbuhkan budaya kerja yang profesional, disiplin, dan berintegritas dalam seluruh lini perusahaan.</li>
-                  </ul>
-                </div>
+    <>
+      <Intro label="Profil Perusahaan" title="Tentang Kami">
+        <a
+          className="btn download"
+          download
+          href="/profil-sakti-buana-perkasa.pdf"
+        >
+          <Download /> Unduh Company Profile <span>PDF</span>
+        </a>
+      </Intro>
+      <section className="wrap space profile">
+        <div>
+          <small>PT Sakti Buana Perkasa</small>
+          <h2>
+            Perlindungan adalah Prioritas Kami<span>.</span>
+          </h2>
+          <p>
+            PT Sakti Buana Perkasa berdiri di Bekasi pada 2 September 2025
+            sebagai perseroan terbatas yang bergerak di bidang pemadam
+            kebakaran, keselamatan kerja, dan keamanan. Kami hadir untuk
+            melindungi manusia, aset, dan lingkungan.
+          </p>
+          <p>
+            Tim kami menangani pengadaan peralatan dan suku cadang, pemasangan
+            sistem, serta pemeliharaan berkala. Selain proteksi kebakaran, kami
+            menangani kamera pengawas, pendingin udara, instalasi listrik, dan
+            jaringan komputer.
+          </p>
+          <Link className="more" href="/produk/">
+            Lihat Produk &amp; Layanan <ArrowUpRight />
+          </Link>
+        </div>
+        <aside>
+          <h3>Data Perusahaan</h3>
+          <dl>
+            {[
+              ["Nomor Induk Berusaha", "2309250109526"],
+              ["Direktur Utama", "Andi Mulyadi"],
+              ["Alamat Kantor", address],
+            ].map(([label, value]) => (
+              <div key={label}>
+                <dt>{label}</dt>
+                <dd>{value}</dd>
               </div>
-            </div>
+            ))}
+          </dl>
+        </aside>
+      </section>
+      <section className="tint">
+        <div className="wrap space">
+          <small>Filosofi Nama</small>
+          <h2>Makna di balik nama kami</h2>
+          <div className="grid">
+            {values.map(([Icon, name, text]) => (
+              <section className="value" key={name}>
+                <Icon />
+                <h3>{name}</h3>
+                <p>{text}</p>
+              </section>
+            ))}
           </div>
-        </section>
-
-        <section className="bg-slate-50">
-            <div className="container mx-auto py-20 px-6 text-center">
-                <h2 className="text-3xl font-bold text-dark-blue mb-4">Siap Memulai Proyek Anda?</h2>
-                <p className="text-lg text-gray-700 max-w-2xl mx-auto mb-8">
-                  Diskusikan kebutuhan Anda dengan tim ahli kami untuk menemukan solusi terbaik bagi bisnis Anda.
-                </p>
-                <Link href="/kontak" className="inline-block bg-fire-red text-white font-bold py-3 px-8 rounded-lg text-lg hover:bg-red-800 transition-all duration-300 transform hover:scale-105 shadow-xl">
-                  Hubungi Kami Sekarang
-                </Link>
-            </div>
-        </section>
-      </FadeIn>
-    </div>
+        </div>
+      </section>
+      <section className="wrap space profile">
+        <div>
+          <small>Visi</small>
+          <h2>Menjadi mitra tepercaya</h2>
+          <p>
+            Kami ingin menjadi perusahaan yang unggul dan berwibawa di bidang
+            keselamatan, keamanan, dan teknologi, serta dipercaya di tingkat
+            nasional maupun global untuk melindungi manusia, aset, dan
+            lingkungan sesuai standar nasional dan internasional.
+          </p>
+        </div>
+        <div>
+          <small>Misi</small>
+          <ol>
+            {missions.map((m) => (
+              <li key={m}>{m}</li>
+            ))}
+          </ol>
+        </div>
+      </section>
+    </>
   );
 }

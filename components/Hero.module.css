@@ -1,0 +1,203 @@
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #03152e;
+  color: white;
+}
+.photo {
+  object-fit: cover;
+  object-position: 55% center;
+  z-index: -2;
+}
+.hero:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, #02152df5 0%, #031933c9 39%, transparent 74%),
+    linear-gradient(0deg, #02132ef5, transparent 36%);
+}
+.copy {
+  padding: clamp(74px, 7.3vw, 126px) 0 clamp(64px, 6.5vw, 114px);
+}
+.copy small {
+  color: #fff;
+  font-size: 12px;
+  letter-spacing: 0.22em;
+}
+.copy small:before {
+  width: 44px;
+}
+.copy h1 {
+  font-size: clamp(44px, 5.1vw, 80px);
+  line-height: 1.09;
+  letter-spacing: -0.055em;
+  margin: 24px 0;
+}
+.copy em {
+  color: #ff702a;
+  font-style: normal;
+}
+.copy p {
+  font-size: clamp(16px, 1.26vw, 19px);
+  max-width: min(535px, 52%);
+  line-height: 1.7;
+  color: #e0eaf6;
+  margin: 0;
+  text-wrap: pretty;
+}
+.buttons,
+.bottom,
+.stats,
+.stats > span,
+.explore {
+  display: flex;
+  align-items: center;
+}
+.buttons {
+  gap: 14px;
+  margin-top: 34px;
+  flex-wrap: wrap;
+}
+.buttons a {
+  backdrop-filter: blur(10px);
+}
+.bottom {
+  justify-content: space-between;
+  border-top: 1px solid #ffffff42;
+  padding: 26px 0 30px;
+}
+.stats > span {
+  gap: 12px;
+  font-size: 14px;
+  color: #d6e0ed;
+  font-weight: 600;
+}
+.stats > span + span {
+  margin-left: 34px;
+  padding-left: 34px;
+  border-left: 1px solid #ffffff47;
+}
+.stats strong {
+  font-size: 34px;
+  line-height: 1;
+  color: white;
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+}
+.stats:hover strong {
+  color: #ff8849;
+}
+.explore {
+  gap: 14px;
+  font-weight: 600;
+  font-size: 13px;
+}
+.explore svg {
+  height: 42px;
+  width: 42px;
+  padding: 10px;
+  border-radius: 50%;
+  border: 1px solid #ffffff85;
+}
+.explore:hover svg {
+  background: white;
+  color: var(--ink);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .copy {
+    animation: enter 0.55s ease-out;
+  }
+  .photo {
+    animation: zoom 1.2s ease-out;
+  }
+  @keyframes enter {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+  }
+  @keyframes zoom {
+    from {
+      transform: scale(1.035);
+    }
+  }
+}
+@media (max-width: 1000px) {
+  .photo {
+    object-position: 63% center;
+  }
+  .buttons a {
+    padding: 13px 15px;
+    font-size: 14px;
+  }
+  .stats > span + span {
+    padding-left: 22px;
+    margin-left: 22px;
+  }
+}
+@media (max-width: 760px) {
+  .photo {
+    object-position: 81% 32%;
+    height: 65% !important;
+  }
+  .hero:before {
+    background:
+      linear-gradient(0deg, #03152e 36%, #03152ede 51%, #03152e10 83%),
+      linear-gradient(90deg, #02142cc4, transparent 88%);
+  }
+  .copy {
+    padding: clamp(184px, 48vw, 246px) 0 34px;
+  }
+  .copy small {
+    font-size: 10px;
+    letter-spacing: 0.17em;
+  }
+  .copy h1 {
+    font-size: clamp(28px, 8.6vw, 52px);
+    margin: 16px 0;
+  }
+  .copy p {
+    max-width: 490px;
+    font-size: 15px;
+  }
+  .buttons {
+    margin-top: 22px;
+    gap: 10px;
+  }
+  .buttons a {
+    font-size: 13px;
+    padding: 13px;
+    gap: 7px;
+    justify-content: center;
+  }
+  .bottom {
+    padding: 20px 0;
+  }
+  .stats > span {
+    flex-direction: column;
+    align-items: start;
+    gap: 5px;
+    font-size: 12px;
+  }
+  .stats strong {
+    font-size: 26px;
+  }
+  .explore span {
+    display: none;
+  }
+}
+@media (max-width: 450px) {
+  .buttons {
+    display: grid;
+  }
+  .buttons a {
+    font-size: 14px;
+  }
+  .stats > span + span {
+    padding-left: 15px;
+    margin-left: 15px;
+  }
+}
