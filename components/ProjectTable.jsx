@@ -71,9 +71,14 @@ export default function ProjectTable() {
             {filtered.map(([name, city, task], i) => (
               <tr key={name + task}>
                 <td>{String(i + 1).padStart(2, "0")}</td>
-                <th scope="row">{name}</th>
-                <td>{city}</td>
-                <td>{task}</td>
+                <th scope="row">
+                  {name}
+                  <span className="mobile-location">{city}</span>
+                </th>
+                <td className="project-location">{city}</td>
+                <td className="project-task" data-label="Lingkup pekerjaan">
+                  {task}
+                </td>
               </tr>
             ))}
           </tbody>

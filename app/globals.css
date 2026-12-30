@@ -473,6 +473,9 @@ tbody tr:nth-child(even) {
 tbody tr:hover {
   background: #fff4ee;
 }
+.mobile-location {
+  display: none;
+}
 .catalog {
   overflow: hidden;
   padding: 0 24px 26px;
@@ -534,8 +537,68 @@ figure {
   tr > :first-child:not([colspan]) {
     display: none;
   }
-  thead th:nth-child(2) {
-    width: 30%;
+  .tablebox {
+    overflow: hidden;
+    border-radius: 13px;
+  }
+  table,
+  tbody {
+    display: block;
+  }
+  thead {
+    display: none;
+  }
+  tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding: 15px 16px 17px;
+    border-bottom: 1px solid #e2e8ef;
+  }
+  tbody tr:last-child {
+    border-bottom: 0;
+  }
+  tbody th[scope="row"] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 5px 10px;
+    padding: 0 0 8px;
+    line-height: 1.5;
+    font-size: 13px;
+  }
+  .mobile-location {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #eaf0f6;
+    color: #526579;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .project-location {
+    display: none;
+  }
+  tbody td.project-task {
+    padding: 0;
+    color: #526579;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+  }
+  tbody td.project-task::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 3px;
+    color: #8895a5;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+  }
+  tbody td[colspan] {
+    padding: 0;
   }
   td,
   th {
