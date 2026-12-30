@@ -5,6 +5,7 @@ import Image from "next/image";
 import {
   ArrowRight,
   Download,
+  Eye,
   LayoutGrid,
   List,
   Search,
@@ -148,11 +149,20 @@ export default function Catalog() {
       </div>
       {entries.length > 0 && <Results entries={entries} list={list} />}
       <section id="pompa" className={styles.pumps} hidden={!models.length}>
-        <div className={styles.pumpTitle}>
-          <h2>Pompa Kebakaran Hutan</h2>
-          <a download href={pumpCatalog}>
+        <div className={styles.pumpTitle + " pdf-actions"}>
+          <h2>Katalog Pompa Kebakaran Hutan</h2>
+          <a className="btn pdf-download" download href={pumpCatalog}>
             <Download />
-            Unduh Katalog Pompa (PDF)
+            Unduh
+          </a>
+          <a
+            className="btn pdf-preview"
+            href={pumpCatalog}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <Eye />
+            Preview
           </a>
         </div>
         <Results entries={models} list={list} />

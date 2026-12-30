@@ -6,6 +6,7 @@ import {
   Medal,
   ArrowUpRight,
   Download,
+  Eye,
 } from "lucide-react";
 import Link from "next/link";
 export const metadata = { title: "Tentang Kami" };
@@ -33,13 +34,20 @@ export default function Page() {
   return (
     <>
       <Intro label="Profil Perusahaan" title="Tentang Kami">
-        <a
-          className="btn download"
-          download
-          href="/profil-sakti-buana-perkasa.pdf"
-        >
-          <Download /> Unduh Company Profile <span>PDF</span>
-        </a>
+        <div className="pdf-actions" aria-label="Company Profile PDF">
+          <strong>Company Profile</strong>
+          <a className="btn pdf-download" download href="/profil-sakti-buana-perkasa.pdf">
+            <Download /> Unduh
+          </a>
+          <a
+            className="btn pdf-preview"
+            href="/profil-sakti-buana-perkasa.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <Eye /> Preview
+          </a>
+        </div>
       </Intro>
       <section className="wrap space profile">
         <div>

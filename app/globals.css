@@ -971,13 +971,39 @@ footer .bar {
 html {
   scroll-padding-top: 96px;
 }
-.download {
+.pdf-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
   margin-top: 25px;
 }
-.download span {
-  border-left: 1px solid #ffffff75;
-  padding-left: 12px;
-  font-size: 12px;
+.pdf-actions strong {
+  font-size: 17px;
+}
+.pdf-actions .btn {
+  justify-content: center;
+  padding: 13px 18px;
+  font-size: 14px;
+  gap: 8px;
+  white-space: nowrap;
+}
+.pdf-actions .pdf-preview {
+  border: 1px solid currentColor;
+  background: transparent;
+  color: inherit;
+}
+.pdf-actions .pdf-preview:hover {
+  background: white;
+  color: var(--ink);
+}
+@media (max-width: 560px) {
+  .pdf-actions {
+    align-items: stretch;
+  }
+  .pdf-actions strong {
+    width: 100%;
+  }
 }
 .questions {
   display: grid;
