@@ -26,7 +26,7 @@ export default function Home() {
         <Link href="/produk/#pompa" className="pump-link">
           <span>Pompa Kebakaran Hutan</span>{" "}
           <b>
-            Lihat 8 model <ArrowUpRight />
+            Lihat katalog pompa <ArrowUpRight />
           </b>
         </Link>
       </section>
