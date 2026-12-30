@@ -34,8 +34,7 @@ export default function Home() {
         <About />
       </div>
       <Advantages />
-      <Brands />
-
+      {/* <Brands /> */}
       <FAQ />
     </>
   );

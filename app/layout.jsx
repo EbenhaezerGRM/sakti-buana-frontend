@@ -36,7 +36,7 @@ export default function Layout({ children }) {
               <Link href="/portofolio/">Portofolio</Link>
               <Link href="/#faq">Pertanyaan Umum</Link>
               <a href="/profil-sakti-buana-perkasa.pdf" download>
-                Unduh Profil (PDF)
+                Unduh Company Profile (PDF)
               </a>
             </div>
             <div>
